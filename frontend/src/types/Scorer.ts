@@ -1,7 +1,7 @@
 export type Scorer = {
   id: number;
-  name: string;
-  team_id: number;
-  total_goals: number;
+  scorer_name: string;
+  photo_url: string | null;
   short_name: string;
+  total_goals: number;
 };

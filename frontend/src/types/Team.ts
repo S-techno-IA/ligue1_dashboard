@@ -1,7 +1,1 @@
-export type Team = {
-  id: number;
-  name: string;
-  team_id: number;
-  total_goals: number;
-  short_name: string;
-};
+export type TeamInfo = { id: number; name: string; short_name: string };
