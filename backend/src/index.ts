@@ -1,14 +1,74 @@
 import express from "express";
 import { config } from "dotenv";
 import cors from "cors";
+import { Pool } from "pg";
 
 config();
 const PORT = process.env.API_PORT;
 const app = express();
 app.use(cors());
 
+const db = new Pool({
+  host: process.env.DB_HOST,
+  port: Number(process.env.DB_PORT),
+  user: process.env.DB_USER,
+  password: process.env.DB_PASSWORD,
+  database: process.env.DB_NAME,
+});
+
 app.get("/", (req, res) => {
   res.json({ message: "the best scorers in ligue 1" });
+});
+
+app.get("/scorers", async (req, res) => {
+  const { rows } = await db.query("SELECT * FROM scorers");
+  res.json({ rows });
+});
+
+app.get("/teams", async (req, res) => {
+  const { rows } = await db.query(`
+      SELECT t.id, t.name, t.short_name, COALESCE(SUM(gc.total_goals), 0)::INT AS total_goals
+      FROM teams t
+      LEFT JOIN scorers s ON s.team_id = t.id
+      LEFT JOIN goals_count gc ON gc.scorer_id = s.id
+      GROUP BY t.id, t.name, t.short_name
+      ORDER BY total_goals DESC, t.name ASC
+    `);
+  res.json(rows);
+});
+
+app.get("/teams/:id/scorers", async (req, res) => {
+  try {
+    const { rows } = await db.query(
+      `
+         SELECT s.id, s.name, teams.short_name, COALESCE(SUM(gc.total_goals), 0)::INT AS total_goals
+      FROM scorers s
+      LEFT JOIN goals_count gc ON gc.scorer_id = s.id
+      LEFT JOIN teams ON s.team_id = teams.id
+      WHERE s.team_id = $1
+      GROUP BY s.id, s.name, teams.short_name
+      ORDER BY total_goals DESC
+      `,
+      [req.params.id],
+    );
+
+    if (rows.length === 0) {
+      return res.status(404).json({ error: "Team not found" });
+    }
+
+    res.json(rows);
+  } catch (err) {
+    const code =
+      typeof err === "object" && err !== null && "code" in err
+        ? err.code
+        : undefined;
+
+    if (code === "22P02" || code === "22003") {
+      return res.status(400).json({ error: "Invalid team ID" });
+    }
+    console.error(err);
+    res.status(500).json({ error: "Internal server error" });
+  }
 });
 
 app.listen(PORT, () => {
