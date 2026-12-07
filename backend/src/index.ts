@@ -39,24 +39,37 @@ app.get("/teams", async (req, res) => {
 
 app.get("/teams/:id/scorers", async (req, res) => {
   try {
-    const { rows } = await db.query(
+    const teamResult = await db.query(
+      "SELECT id, name, short_name FROM teams WHERE id = $1",
+      [req.params.id],
+    );
+
+    if (teamResult.rows.length === 0) {
+      return res.status(404).json({ error: "Team not found" });
+    }
+
+    const scorersResult = await db.query(
       `
-         SELECT s.id, s.name, teams.short_name, COALESCE(SUM(gc.total_goals), 0)::INT AS total_goals
+      SELECT
+        s.id,
+        s.name AS scorer_name,
+        s.photo_url,
+        t.short_name,
+        COALESCE(SUM(gc.total_goals), 0)::INT AS total_goals
       FROM scorers s
       LEFT JOIN goals_count gc ON gc.scorer_id = s.id
-      LEFT JOIN teams ON s.team_id = teams.id
+      JOIN teams t ON s.team_id = t.id
       WHERE s.team_id = $1
-      GROUP BY s.id, s.name, teams.short_name
-      ORDER BY total_goals DESC
+      GROUP BY s.id, s.name, s.photo_url, t.short_name
+      ORDER BY total_goals DESC, s.name ASC
       `,
       [req.params.id],
     );
 
-    if (rows.length === 0) {
-      return res.status(404).json({ error: "Team not found" });
-    }
-
-    res.json(rows);
+    res.json({
+      team: teamResult.rows[0],
+      scorers: scorersResult.rows,
+    });
   } catch (err) {
     const code =
       typeof err === "object" && err !== null && "code" in err
@@ -69,6 +82,11 @@ app.get("/teams/:id/scorers", async (req, res) => {
     console.error(err);
     res.status(500).json({ error: "Internal server error" });
   }
+});
+
+app.delete("/teams/:id", async (req, res) => {
+  const { rows } = await db.query("DELETE  FROM teams WHERE id =$1");
+  (Number(req.params.id), res.json(rows[0]));
 });
 
 app.listen(PORT, () => {

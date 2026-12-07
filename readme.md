@@ -34,3 +34,5 @@ Créer un redame
       - une nouvelle page
       - un composant Scorer
       - react-router
+  - Ajouter bouton supprimer avec confirmation
+  - Ajouter header
