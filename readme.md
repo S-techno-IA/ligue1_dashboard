@@ -36,3 +36,4 @@ Créer un redame
       - react-router
   - Ajouter bouton supprimer avec confirmation
   - Ajouter header
+  - Ajouter le footer
