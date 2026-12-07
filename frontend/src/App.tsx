@@ -1,4 +1,4 @@
-import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { BrowserRouter, Route, Routes } from "react-router";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import AllTeams from "./pages/AllTeams";
@@ -8,14 +8,12 @@ import Header from "./pages/Header";
 function App() {
   return (
     <>
-      <BrowserRouter>
-        <Header />
-        <Routes>
-          <Route path="/teams" element={<AllTeams />} />
-          <Route path="/teams/:id/scorers" element={<BestScorers />} />
-        </Routes>
-        <ToastContainer />
-      </BrowserRouter>
+      <Header />
+      <Routes>
+        <Route path="/teams" element={<AllTeams />} />
+        <Route path="/teams/:id/scorers" element={<BestScorers />} />
+      </Routes>
+      <ToastContainer />
     </>
   );
 }

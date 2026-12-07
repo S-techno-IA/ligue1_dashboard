@@ -1,4 +1,3 @@
-// AllTeams.tsx
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import { toast } from "react-toastify";

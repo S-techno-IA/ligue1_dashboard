@@ -10,10 +10,17 @@ export default function BestScorers() {
   const { id } = useParams();
   const [team, setTeam] = useState<TeamInfo | null>(null);
   const [scorers, setScorers] = useState<Scorer[]>([]);
+  console.log("BestScorers rendu, id =", id);
 
   useEffect(() => {
     async function fetchData() {
       const rawData = await fetch(`http://localhost:3000/teams/${id}/scorers`);
+
+      if (!rawData.ok) {
+        console.error("Erreur API", rawData.status);
+        return;
+      }
+
       const cleanData = (await rawData.json()) as {
         team: TeamInfo;
         scorers: Scorer[];
@@ -22,7 +29,8 @@ export default function BestScorers() {
       setTeam(cleanData.team);
       setScorers(cleanData.scorers);
     }
-    fetchData();
+
+    if (id) fetchData();
   }, [id]);
 
   return (
