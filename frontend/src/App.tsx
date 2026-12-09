@@ -3,8 +3,8 @@ import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import AllTeams from "./pages/AllTeams";
 import BestScorers from "./pages/BestScorers";
-import Footer from "./pages/Footer";
-import Header from "./pages/Header";
+import Footer from "./components/Footer";
+import Header from "./components/Header";
 
 function App() {
   const notify = () => toast("Wow so easy");

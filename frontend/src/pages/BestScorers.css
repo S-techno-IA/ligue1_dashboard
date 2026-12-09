@@ -10,6 +10,7 @@
     Roboto,
     sans-serif;
   color: #0f172a;
+  min-height: 100%;
 }
 
 .scorers-page h1 {
@@ -212,4 +213,7 @@
   .scorer-form button[type="submit"] {
     width: 100%;
   }
+}
+
+.scorers-page {
 }
