@@ -37,4 +37,5 @@ Créer un redame
   - Ajouter bouton supprimer avec confirmation
     - Ajout toastify
   - Ajouter header
-  - Ajouter le footer
+  - Ajouter le bouton modifier un scorer
+  - Update formulaire
