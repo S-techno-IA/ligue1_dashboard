@@ -35,4 +35,6 @@ Créer un redame
       - un composant Scorer
       - react-router
   - Ajouter bouton supprimer avec confirmation
+    - Ajout toastify
   - Ajouter header
+  - Ajouter le footer
