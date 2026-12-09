@@ -47,7 +47,7 @@ export default function Footer() {
             YouTube
           </a>
           <a
-            href="https://github.com"
+            href="https://github.com/S-techno-IA/ligue1_dashboard.git"
             target="_blank"
             rel="noreferrer"
             className="footer-social-link"
