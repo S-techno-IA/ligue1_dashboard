@@ -134,3 +134,82 @@
     height: 44px;
   }
 }
+
+.scorer-delete-btn {
+  background-color: brown;
+  color: #ebd425;
+  font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+}
+
+.scorer-form-card {
+  max-width: 720px;
+  margin: 0 auto 2rem;
+  padding: 1.25rem 1.5rem;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+}
+
+.scorer-form-card h2 {
+  margin: 0 0 1rem;
+  font-size: 1.15rem;
+  color: #0f172a;
+}
+
+.scorer-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)) auto;
+  gap: 0.9rem;
+  align-items: end;
+}
+
+.scorer-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #334155;
+}
+
+.scorer-form input {
+  padding: 0.55rem 0.75rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  color: #0f172a;
+  background: #f8fafc;
+}
+
+.scorer-form input:focus {
+  outline: none;
+  border-color: #2563eb;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.scorer-form button[type="submit"] {
+  padding: 0.6rem 1.15rem;
+  border: none;
+  border-radius: 8px;
+  background: #2563eb;
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.scorer-form button[type="submit"]:hover {
+  background: #1d4ed8;
+}
+
+@media (max-width: 640px) {
+  .scorer-form {
+    grid-template-columns: 1fr;
+  }
+
+  .scorer-form button[type="submit"] {
+    width: 100%;
+  }
+}

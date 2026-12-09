@@ -7,6 +7,7 @@ config();
 const PORT = process.env.API_PORT;
 const app = express();
 app.use(cors());
+app.use(express.json());
 
 const db = new Pool({
   host: process.env.DB_HOST,
@@ -27,13 +28,13 @@ app.get("/scorers", async (req, res) => {
 
 app.get("/teams", async (req, res) => {
   const { rows } = await db.query(`
-      SELECT t.id, t.name, t.short_name, COALESCE(SUM(gc.total_goals), 0)::INT AS total_goals
-      FROM teams t
-      LEFT JOIN scorers s ON s.team_id = t.id
-      LEFT JOIN goals_count gc ON gc.scorer_id = s.id
-      GROUP BY t.id, t.name, t.short_name
-      ORDER BY total_goals DESC, t.name ASC
-    `);
+    SELECT t.id, t.name, t.short_name, COALESCE(SUM(gc.total_goals), 0)::INT AS total_goals
+    FROM teams t
+    LEFT JOIN scorers s ON s.team_id = t.id
+    LEFT JOIN goals_count gc ON gc.scorer_id = s.id
+    GROUP BY t.id, t.name, t.short_name
+    ORDER BY total_goals DESC, t.name ASC
+  `);
   res.json(rows);
 });
 
@@ -85,8 +86,39 @@ app.get("/teams/:id/scorers", async (req, res) => {
 });
 
 app.delete("/teams/:id", async (req, res) => {
-  const { rows } = await db.query("DELETE  FROM teams WHERE id =$1");
-  (Number(req.params.id), res.json(rows[0]));
+  const { rows } = await db.query(
+    "DELETE FROM teams WHERE id = $1 RETURNING *",
+    [Number(req.params.id)],
+  );
+  res.json(rows[0] ?? null);
+});
+
+app.post("/teams/:id/scorers", async (req, res) => {
+  const teamId = Number(req.params.id);
+  const { name, total_goals, photo_url } = req.body;
+
+  const { rows } = await db.query(
+    `INSERT INTO scorers (name, team_id, total_goals, photo_url)
+     VALUES ($1, $2, $3, $4)
+     RETURNING id, name AS scorer_name, team_id, total_goals, photo_url`,
+    [name, teamId, Number(total_goals ?? 0), photo_url ?? null],
+  );
+
+  res.status(201).json(rows[0]);
+});
+app.put("/scorers", async (req, res) => {
+  const { name, team_name, photo_url, total_goals } = req.body;
+  const { rows } = await db.query(
+    `UPDATE scorers SET name = $1, team_name = $2, photo_url = $3, total_goals = $4 WHERE id=$5`,
+    [
+      name,
+      team_name ?? null,
+      photo_url ?? null,
+      Number(total_goals ?? 0),
+      req.body.id,
+    ],
+  );
+  res.json(rows[0]);
 });
 
 app.listen(PORT, () => {
