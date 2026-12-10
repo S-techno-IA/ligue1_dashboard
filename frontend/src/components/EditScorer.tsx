@@ -20,7 +20,7 @@ export default function EditScorer({
 
   useEffect(() => {
     if (!scorer) return;
-    setName(scorer.scorer_name ?? scorer.name ?? "");
+    setName(scorer.scorer_name ?? scorer.scorer_name ?? "");
     setTotalGoals(Number(scorer.total_goals ?? 0));
     setPhotoUrl(scorer.photo_url ?? "");
   }, [scorer]);

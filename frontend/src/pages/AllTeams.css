@@ -1,3 +1,13 @@
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-image: url("https://www.sat-multimedia.com/wp-content/uploads/2025/07/ligue1-beforeafter-e1752673717967.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
 .teams-page {
   max-width: 720px;
   margin: 0 auto;
@@ -9,7 +19,7 @@
     "Segoe UI",
     Roboto,
     sans-serif;
-  color: #0f172a;
+  color: #043ab9;
 }
 
 .teams-title {
@@ -19,7 +29,7 @@
   font-size: 1.75rem;
   font-weight: 700;
   letter-spacing: -0.02em;
-  color: #0f172a;
+  color: #eb1e2f;
   cursor: help;
 }
 
