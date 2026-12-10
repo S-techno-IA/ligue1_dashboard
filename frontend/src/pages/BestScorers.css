@@ -9,7 +9,7 @@
     "Segoe UI",
     Roboto,
     sans-serif;
-  color: #0f172a;
+  color: #031f61;
   min-height: 100%;
 }
 
@@ -18,7 +18,7 @@
   font-size: 1.75rem;
   font-weight: 700;
   letter-spacing: -0.02em;
-  color: #0f172a;
+  color: #d93210;
 }
 
 .scorers-page > a {
@@ -44,7 +44,7 @@
   margin: 0 0 1rem;
   font-size: 1.25rem;
   font-weight: 600;
-  color: #334155;
+  color: #d9e229;
 }
 
 .scorers-list {
@@ -213,7 +213,4 @@
   .scorer-form button[type="submit"] {
     width: 100%;
   }
-}
-
-.scorers-page {
 }

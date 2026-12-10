@@ -8,7 +8,7 @@ import "./BestScorers.css";
 
 type TeamInfo = { id: number; name: string; short_name: string };
 
-const getScorerName = (s: Scorer) => s.scorer_name ?? s.name ?? "Joueur";
+const getScorerName = (s: Scorer) => s.scorer_name ?? s.scorer_name ?? "Joueur";
 
 const sortByGoals = (list: Scorer[]) =>
   [...list].sort(
